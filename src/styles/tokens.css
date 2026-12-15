@@ -1,0 +1,97 @@
+/* Токены оформления SleepHub. Два слоя: примитивы и семантика.
+   В компонентах используются только семантические переменные. */
+:root {
+  /* ---- примитивы ---- */
+  --night-900: #0f142a;
+  --night-800: #141a33;
+  --night-700: #1f2747;
+  --night-600: #283157;
+  --night-500: #323c68;
+  --lavender-400: #a99cff;
+  --lavender-300: #c3b9ff;
+  --moon-300: #ffd98a;
+  --ink-100: #e8e9f3;
+  --ink-300: #9aa0c3;
+  --ink-500: #6d7399;
+  --orange-400: #f0a35e;
+  --red-400: #e06c75;
+  --green-400: #7fcfa4;
+
+  /* ---- семантика: поверхности ---- */
+  --surface-base: var(--night-800);
+  --surface-card: var(--night-700);
+  --surface-raised: var(--night-600);
+  --surface-sunken: var(--night-900);
+  --border-subtle: rgba(169, 156, 255, 0.12);
+  --border-strong: rgba(169, 156, 255, 0.28);
+
+  /* ---- семантика: текст ---- */
+  --text-primary: var(--ink-100);
+  --text-secondary: var(--ink-300);
+  --text-muted: var(--ink-500);
+  --text-on-accent: var(--night-800);
+
+  /* ---- семантика: акценты и статусы ---- */
+  --accent: var(--lavender-400);
+  --accent-strong: var(--lavender-300);
+  --accent-soft: rgba(169, 156, 255, 0.16);
+  --morning: var(--moon-300);
+  --morning-soft: rgba(255, 217, 138, 0.14);
+  --status-ok: var(--green-400);
+  --status-ok-soft: rgba(127, 207, 164, 0.14);
+  --status-warn: var(--orange-400);
+  --status-warn-soft: rgba(240, 163, 94, 0.14);
+  --status-danger: var(--red-400);
+  --status-danger-soft: rgba(224, 108, 117, 0.16);
+  --focus-ring: var(--lavender-300);
+
+  /* ---- графики ---- */
+  --chart-hr: var(--red-400);
+  --chart-rr: var(--lavender-400);
+  --chart-grid: rgba(154, 160, 195, 0.14);
+  --chart-axis: var(--ink-300);
+  --stage-wake: var(--orange-400);
+  --stage-rem: var(--moon-300);
+  --stage-light: var(--lavender-400);
+  --stage-deep: #6a5fd1;
+
+  /* ---- размеры ---- */
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-small: 8px;
+  --tap: 44px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --page-max: 480px;
+  --nav-h: 64px;
+
+  /* ---- типографика ---- */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-num: 26px;
+
+  /* ---- тени: в тёмной теме глубина строится осветлением, тень лишь мягкая подложка ---- */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 6px 18px rgba(5, 8, 22, 0.35);
+
+  /* ---- движение ---- */
+  --dur-fast: 120ms;
+  --dur-panel: 200ms;
+  --dur-chart: 400ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-panel: 0ms;
+    --dur-chart: 0ms;
+  }
+}

@@ -213,7 +213,7 @@ function sleepAnswer(ctx: AssistantContext): string {
     `пробуждений: ${m.awakenings}, беспокойство ${restlessLabel(m.restlessness)}. Оценка сна - ${m.score} из 100.\n` +
     `Глубокий сон ${hm(m.stageMin[2])}, REM ${hm(m.stageMin[3])} (фазы оценочные).`;
   if (m.sleepMin < 7 * 60) t += '\nСна меньше 7 часов. Взрослым обычно нужно 7-9 часов - попробуйте лечь сегодня на 30-40 минут раньше.';
-  else if (m.score >= 80) t += '\nХорошая ночь - так держать.';
+  else if (m.score >= 80 && m.awakenings < 4) t += '\nХорошая ночь - так держать.';
   if (m.awakenings >= 4) t += '\nПробуждений много. Проверьте, не душно ли в комнате и не мешает ли свет или шум.';
   return t;
 }
